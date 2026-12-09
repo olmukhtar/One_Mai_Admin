@@ -12,8 +12,8 @@ import { API_BASE_URL } from "@/lib/constants";
  * Admin / support freeze and unfreeze of a member's wallet balance
  * (freeze_and_unfreeze_balance_api_documentation.pdf, sections 5 and 6):
  *
- *   POST /user/admin/freeze-balance    { userId, otp }
- *   POST /user/admin/unfreeze-balance  { userId, otp }
+ *   POST /auth/admin/freeze-balance    { userId, otp }
+ *   POST /auth/admin/unfreeze-balance  { userId, otp }
  *
  * Both answered 404 on the server when this was built.
  *
@@ -51,7 +51,7 @@ export function FreezeBalanceCard({
     setBusy(true);
     setError("");
     try {
-      const res = await fetch(`${API_BASE_URL}/user/admin/${action}-balance`, {
+      const res = await fetch(`${API_BASE_URL}/auth/admin/${action}-balance`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
