@@ -49,10 +49,11 @@ type Application = {
   createdAt: string;
   updatedAt: string;
   estimatedAudienceSize?: number;
-  hasAudience: boolean;
+  /** Not collected on new applications; only older ones have it. */
+  hasAudience?: boolean;
   hasProductPromotionExperience: boolean;
   promotionChannels: string[];
-  reason: string;
+  reason?: string;
   reviewNote?: string | null;
   reviewedBy?: string | null;
   status: ApplicationStatus;
@@ -361,8 +362,12 @@ export default function AffiliateApplicationDetail() {
                   <dd>
                     <StatusBadge status={humanizeStatus(app.status)} />
                   </dd>
-                  <dt className="text-slate-500">Has Audience</dt>
-                  <dd className="text-slate-800">{app.hasAudience ? "Yes" : "No"}</dd>
+                  {app.hasAudience !== undefined && app.hasAudience !== null && (
+                    <>
+                      <dt className="text-slate-500">Has Audience</dt>
+                      <dd className="text-slate-800">{app.hasAudience ? "Yes" : "No"}</dd>
+                    </>
+                  )}
                   {app.hasAudience && (
                     <>
                       <dt className="text-slate-500">Estimated Audience</dt>

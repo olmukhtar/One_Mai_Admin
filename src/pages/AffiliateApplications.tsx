@@ -53,10 +53,11 @@ type Application = {
   createdAt: string;
   updatedAt: string;
   estimatedAudienceSize?: number;
-  hasAudience: boolean;
+  /** Not collected on new applications; only older ones have it. */
+  hasAudience?: boolean;
   hasProductPromotionExperience: boolean;
   promotionChannels: string[];
-  reason: string;
+  reason?: string;
   reviewNote?: string | null;
   reviewedBy?: string | null;
   status: ApplicationStatus;
@@ -227,11 +228,13 @@ export default function AffiliateApplications() {
       label: "Audience Reach",
       render: (_: any, row: Application) => (
         <span className="text-xs font-semibold text-foreground">
-          {row.hasAudience
-            ? row.estimatedAudienceSize
-              ? `${row.estimatedAudienceSize.toLocaleString()} followers`
-              : "Yes"
-            : "Direct Network"}
+          {row.hasAudience === undefined || row.hasAudience === null
+            ? "—"
+            : row.hasAudience
+              ? row.estimatedAudienceSize
+                ? `${row.estimatedAudienceSize.toLocaleString()} followers`
+                : "Yes"
+              : "Direct Network"}
         </span>
       ),
     },
